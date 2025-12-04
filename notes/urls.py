@@ -2,19 +2,13 @@
 URL configuration for the notes app.
 """
 from django.urls import path
-from .views import (
-    NoteListView,
-    NoteDetailView,
-    NoteCreateView,
-    NoteUpdateView,
-    NoteDeleteView
-)
+from . import views
 
 urlpatterns = [
-    path('', NoteListView.as_view(), name='note_list'),
-    path('note/create/', NoteCreateView.as_view(), name='note_create'),
-    path('note/<int:pk>/', NoteDetailView.as_view(), name='note_detail'),
-    path('note/<int:pk>/update/', NoteUpdateView.as_view(), name='note_update'),
-    path('note/<int:pk>/delete/', NoteDeleteView.as_view(), name='note_delete'),
+    path('', views.note_list, name='note_list'),
+    path('note/create/', views.note_create, name='note_create'),
+    path('note/<int:pk>/', views.note_detail, name='note_detail'),
+    path('note/<int:pk>/update/', views.note_update, name='note_update'),
+    path('note/<int:pk>/delete/', views.note_delete, name='note_delete'),
 ]
 

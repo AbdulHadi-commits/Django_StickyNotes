@@ -14,7 +14,7 @@ class NoteManager(models.Manager):
 
 class Note(models.Model):
     """Model representing a sticky note."""
-    title = models.CharField(max_length=200)
+    title = models.CharField(max_length=255)
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
